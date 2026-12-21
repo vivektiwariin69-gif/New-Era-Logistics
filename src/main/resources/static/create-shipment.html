@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Shipment — New Era Logistics</title>
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/admin.css" rel="stylesheet">
+    <link href="/css/responsive.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a href="/dashboard.html" class="admin-sidebar-brand text-decoration-none">
+                <img src="/images/logo.svg" alt="New Era Logistics" style="width:34px;height:34px;">
+                <div>
+                    <div class="fw-bold" style="line-height:1.1;letter-spacing:0.03em;">NEW ERA</div>
+                    <div style="font-size:0.68rem;color:#FDBA74;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Logistics Admin</div>
+                </div>
+            </a>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-section">Operations</div>
+                <a href="/dashboard.html" class="admin-nav-link">
+                    <i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/shipments.html" class="admin-nav-link">
+                    <i data-lucide="package" style="width:18px;height:18px;"></i>
+                    <span>Shipments</span>
+                </a>
+                <a href="/create-shipment.html" class="admin-nav-link active">
+                    <i data-lucide="plus-circle" style="width:18px;height:18px;"></i>
+                    <span>Create Shipment</span>
+                </a>
+                <a href="/update-tracking.html" class="admin-nav-link">
+                    <i data-lucide="navigation" style="width:18px;height:18px;"></i>
+                    <span>Update Tracking</span>
+                </a>
+                <div class="admin-nav-section mt-3">Public &amp; Docs</div>
+                <a href="/tracking.html" class="admin-nav-link">
+                    <i data-lucide="search" style="width:18px;height:18px;"></i>
+                    <span>Public Tracking</span>
+                </a>
+                <a href="/swagger-ui.html" class="admin-nav-link" target="_blank" rel="noopener">
+                    <i data-lucide="file-code-2" style="width:18px;height:18px;"></i>
+                    <span>API Docs (Swagger)</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <button type="button" data-logout-btn class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle menu">
+                        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+                    </button>
+                    <h1 class="admin-topbar-title">Create Shipment</h1>
+                </div>
+                <div class="admin-user-pill">
+                    <span class="admin-user-avatar" data-admin-initial>A</span>
+                    <span class="admin-username-text" data-admin-username>Admin</span>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="row justify-content-center">
+                    <div class="col-xl-9">
+                        <!-- Generated Tracking ID Confirmation -->
+                        <div id="createdShipmentSuccess" class="success-tracking-box mb-4 d-none">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="stat-icon stat-icon-green flex-shrink-0">
+                                    <i data-lucide="check-circle-2" style="width:20px;height:20px;"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <h2 class="h5 fw-bold text-success mb-1">Shipment Booked Successfully</h2>
+                                    <p class="small text-dark mb-3">Share this unique tracking ID with the customer so they can track their shipment without signing in:</p>
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                        <span id="generatedTrackingId" class="fs-4 fw-bold nel-tracking-id bg-white px-3 py-2 rounded border"></span>
+                                        <button type="button" id="copyGeneratedTrackingBtn" class="btn btn-nel-navy btn-sm">
+                                            <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy Tracking ID
+                                        </button>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a id="createdViewDetailsLink" href="#" class="btn btn-sm btn-nel-primary">View Shipment Details</a>
+                                        <a id="createdPublicTrackLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-nel-outline">Open Public Tracking</a>
+                                        <button type="button" id="bookAnotherBtn" class="btn btn-sm btn-nel-outline">Book Another</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-panel">
+                            <div class="admin-panel-header">
+                                <div>
+                                    <h2 class="admin-panel-title">New Shipment Booking</h2>
+                                    <div class="small text-muted">Initial status is automatically set to <strong>Booked</strong> with a unique tracking ID.</div>
+                                </div>
+                                <a href="/shipments.html" class="btn btn-sm btn-nel-outline">Back to Shipments</a>
+                            </div>
+                            <div class="admin-panel-body">
+                                <div id="createShipmentError" class="alert alert-danger small d-none" role="alert"></div>
+
+                                <form id="createShipmentForm" novalidate>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="customerName" class="form-label">Customer Name <span class="text-danger">*</span></label>
+                                            <input type="text" id="customerName" name="customerName" class="form-control"
+                                                   placeholder="e.g., Sharma Traders" maxlength="150" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                            <input type="tel" id="phoneNumber" name="phoneNumber" class="form-control"
+                                                   placeholder="e.g., +91 98765 43210" maxlength="25" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="source" class="form-label">Source (Origin) <span class="text-danger">*</span></label>
+                                            <input type="text" id="source" name="source" class="form-control"
+                                                   placeholder="e.g., Mumbai" maxlength="150" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="destination" class="form-label">Destination <span class="text-danger">*</span></label>
+                                            <input type="text" id="destination" name="destination" class="form-control"
+                                                   placeholder="e.g., Delhi" maxlength="150" required>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <label for="material" class="form-label">Material Details <span class="text-danger">*</span></label>
+                                            <input type="text" id="material" name="material" class="form-control"
+                                                   placeholder="e.g., Industrial Machine Parts (3 Crates)" maxlength="200" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="weight" class="form-label">Weight (kg) <span class="text-danger">*</span></label>
+                                            <input type="number" id="weight" name="weight" class="form-control"
+                                                   placeholder="e.g., 45.50" step="0.01" min="0.01" max="999999.99" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="initialLocation" class="form-label">Initial Location (Optional)</label>
+                                            <input type="text" id="initialLocation" name="initialLocation" class="form-control"
+                                                   placeholder="Defaults to source city if blank" maxlength="200">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="bookingNote" class="form-label">Booking Note (Optional)</label>
+                                            <input type="text" id="bookingNote" name="bookingNote" class="form-control"
+                                                   placeholder="Optional initial tracking history note" maxlength="500">
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                                        <a href="/shipments.html" class="btn btn-nel-outline">Cancel</a>
+                                        <button type="submit" id="createShipmentBtn" class="btn btn-nel-primary px-4">
+                                            <i data-lucide="package-plus" style="width:16px;height:16px;"></i>
+                                            Create Shipment
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/create-shipment.js"></script>
+</body>
+</html>

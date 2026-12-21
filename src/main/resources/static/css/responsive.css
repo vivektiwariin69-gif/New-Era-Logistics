@@ -1,0 +1,80 @@
+/* =========================================================
+   New Era Logistics - Responsive Adjustments
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .sidebar-toggle-btn {
+        display: inline-flex;
+    }
+
+    .admin-topbar {
+        padding: 0.8rem 1rem;
+    }
+
+    .admin-content {
+        padding: 1.15rem;
+    }
+
+    .nel-hero {
+        padding: 3.25rem 0 3.75rem;
+    }
+
+    .nel-auth-card {
+        grid-template-columns: 1fr;
+    }
+
+    .nel-auth-aside {
+        padding: 2rem 1.75rem;
+    }
+
+    .nel-auth-form-pane {
+        padding: 2rem 1.75rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .nel-progress-steps {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .nel-progress-step {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 0.85rem;
+    }
+
+    .nel-progress-step::before {
+        display: none;
+    }
+
+    .nel-progress-dot {
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .detail-kv {
+        grid-template-columns: 1fr;
+    }
+
+    .nel-section {
+        padding: 3rem 0;
+    }
+
+    .admin-user-pill .admin-username-text {
+        display: none;
+    }
+}

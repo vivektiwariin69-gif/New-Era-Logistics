@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" fill="none" role="img" aria-label="Shipment route illustration">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="440" rx="20" fill="#0F2D52"/>
+  <rect width="600" height="440" rx="20" fill="url(#grid)"/>
+
+  <!-- Route arc -->
+  <path d="M88 300 C 170 155, 295 340, 390 175 S 490 130, 520 120" stroke="#E86A17" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+  <!-- Subtle background card: Origin -->
+  <rect x="40" y="258" width="166" height="92" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.14)"/>
+  <circle cx="64" cy="286" r="7" fill="#38BDF8"/>
+  <text x="80" y="290" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">ORIGIN BOOKED</text>
+  <text x="56" y="314" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Origin Warehouse</text>
+  <text x="56" y="334" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">Shipment dispatched</text>
+
+  <!-- Center floating hub card -->
+  <rect x="206" y="128" width="208" height="122" rx="14" fill="#FFFFFF" filter="drop-shadow(0 18px 28px rgba(4,16,32,0.35))"/>
+  <rect x="224" y="146" width="84" height="22" rx="11" fill="#FFF3EB"/>
+  <text x="236" y="161" fill="#D45B0D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">IN TRANSIT</text>
+  <text x="224" y="188" fill="#0B2545" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">Regional Transit Hub</text>
+  <text x="224" y="208" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="12">Status &amp; location logged</text>
+  <rect x="224" y="222" width="172" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="224" y="222" width="118" height="8" rx="4" fill="#E86A17"/>
+
+  <!-- Destination badge -->
+  <rect x="386" y="56" width="174" height="88" rx="12" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.18)"/>
+  <circle cx="410" cy="84" r="7" fill="#22C55E"/>
+  <text x="426" y="88" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">DESTINATION</text>
+  <text x="402" y="112" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Confirmed Delivery</text>
+  <text x="402" y="130" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="12">Full audit timeline</text>
+
+  <!-- Route Nodes -->
+  <circle cx="88" cy="300" r="8" fill="#0B2545" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="290" cy="242" r="9" fill="#E86A17" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="520" cy="120" r="8" fill="#0B2545" stroke="#22C55E" stroke-width="3"/>
+
+  <!-- Bottom info strip -->
+  <rect x="40" y="372" width="520" height="44" rx="10" fill="rgba(7,26,49,0.75)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="62" y="399" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="600">Verified Milestone History</text>
+  <circle cx="238" cy="394" r="3" fill="#E86A17"/>
+  <text x="252" y="399" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="12.5">Single Tracking ID Lookup</text>
+  <circle cx="422" cy="394" r="3" fill="#E86A17"/>
+  <text x="436" y="399" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="12.5">Instant Status Updates</text>
+</svg>

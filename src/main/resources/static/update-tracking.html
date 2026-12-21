@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Tracking — New Era Logistics</title>
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/admin.css" rel="stylesheet">
+    <link href="/css/responsive.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a href="/dashboard.html" class="admin-sidebar-brand text-decoration-none">
+                <img src="/images/logo.svg" alt="New Era Logistics" style="width:34px;height:34px;">
+                <div>
+                    <div class="fw-bold" style="line-height:1.1;letter-spacing:0.03em;">NEW ERA</div>
+                    <div style="font-size:0.68rem;color:#FDBA74;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Logistics Admin</div>
+                </div>
+            </a>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-section">Operations</div>
+                <a href="/dashboard.html" class="admin-nav-link">
+                    <i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/shipments.html" class="admin-nav-link">
+                    <i data-lucide="package" style="width:18px;height:18px;"></i>
+                    <span>Shipments</span>
+                </a>
+                <a href="/create-shipment.html" class="admin-nav-link">
+                    <i data-lucide="plus-circle" style="width:18px;height:18px;"></i>
+                    <span>Create Shipment</span>
+                </a>
+                <a href="/update-tracking.html" class="admin-nav-link active">
+                    <i data-lucide="navigation" style="width:18px;height:18px;"></i>
+                    <span>Update Tracking</span>
+                </a>
+                <div class="admin-nav-section mt-3">Public &amp; Docs</div>
+                <a href="/tracking.html" class="admin-nav-link">
+                    <i data-lucide="search" style="width:18px;height:18px;"></i>
+                    <span>Public Tracking</span>
+                </a>
+                <a href="/swagger-ui.html" class="admin-nav-link" target="_blank" rel="noopener">
+                    <i data-lucide="file-code-2" style="width:18px;height:18px;"></i>
+                    <span>API Docs (Swagger)</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <button type="button" data-logout-btn class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle menu">
+                        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+                    </button>
+                    <h1 class="admin-topbar-title">Update Tracking</h1>
+                </div>
+                <div class="admin-user-pill">
+                    <span class="admin-user-avatar" data-admin-initial>A</span>
+                    <span class="admin-username-text" data-admin-username>Admin</span>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <!-- Shipment Picker -->
+                <div class="admin-panel mb-4">
+                    <div class="admin-panel-body">
+                        <label for="shipmentSelect" class="form-label">Select Shipment to Update</label>
+                        <select id="shipmentSelect" class="form-select">
+                            <option value="">Loading shipments...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Empty Prompt -->
+                <div id="selectShipmentPrompt" class="admin-panel p-5 text-center text-muted">
+                    <div class="nel-icon-box mx-auto mb-3">
+                        <i data-lucide="navigation" style="width:22px;height:22px;"></i>
+                    </div>
+                    <div class="fw-semibold text-dark mb-1">Choose a shipment above</div>
+                    <div class="small">Select any shipment to view its current status, allowed transitions, and append a tracking update.</div>
+                </div>
+
+                <!-- Active Update Workspace -->
+                <div id="trackingUpdateWorkspace" class="row g-4 d-none">
+                    <div class="col-lg-6">
+                        <div class="admin-panel">
+                            <div class="admin-panel-header">
+                                <h2 class="admin-panel-title">Log New Tracking Update</h2>
+                                <a id="updateViewDetailsLink" href="#" class="btn btn-sm btn-nel-outline">Full Details</a>
+                            </div>
+                            <div class="admin-panel-body">
+                                <div class="bg-light rounded border p-3 mb-4">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                        <span id="ctxTrackingId" class="fw-bold nel-tracking-id">—</span>
+                                        <span id="ctxCurrentStatus"></span>
+                                    </div>
+                                    <div class="small text-secondary mb-1">
+                                        <strong class="text-dark">Customer:</strong> <span id="ctxCustomerName">—</span>
+                                    </div>
+                                    <div class="small text-secondary mb-1">
+                                        <strong class="text-dark">Route:</strong> <span id="ctxRoute">—</span>
+                                    </div>
+                                    <div class="small text-secondary">
+                                        <strong class="text-dark">Current Location:</strong> <span id="ctxCurrentLocation">—</span>
+                                    </div>
+                                </div>
+
+                                <div id="terminalStatusNotice" class="alert alert-secondary small d-none"></div>
+                                <div id="delayedResumeInfo" class="alert alert-warning small d-none"></div>
+                                <div id="updateTrackingError" class="alert alert-danger small d-none" role="alert"></div>
+
+                                <form id="updateTrackingForm" novalidate>
+                                    <div class="mb-3">
+                                        <label for="newLocationInput" class="form-label">New Location <span class="text-danger">*</span></label>
+                                        <input type="text" id="newLocationInput" name="location" class="form-control"
+                                               placeholder="e.g., Ahmedabad Transit Hub" maxlength="200" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="newStatusSelect" class="form-label">Next Status <span class="text-danger">*</span></label>
+                                        <select id="newStatusSelect" name="status" class="form-select" required></select>
+                                        <div class="form-text">Only valid next statuses based on the shipment's workflow state are shown.</div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="updateDescriptionInput" class="form-label">Update Description <span class="text-danger">*</span></label>
+                                        <textarea id="updateDescriptionInput" name="description" class="form-control" rows="3"
+                                                  placeholder="e.g., Shipment arrived at sorting hub and cleared inspection." maxlength="500" required></textarea>
+                                    </div>
+                                    <button type="submit" id="submitTrackingUpdateBtn" class="btn btn-nel-primary w-100">
+                                        <i data-lucide="check-circle" style="width:16px;height:16px;"></i>
+                                        Save Tracking Update
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="admin-panel h-100">
+                            <div class="admin-panel-header">
+                                <h2 class="admin-panel-title">Previous Tracking History</h2>
+                            </div>
+                            <div class="admin-panel-body" id="updateHistoryPreview"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/update-tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Era Logistics — Reliable Freight & Shipment Tracking</title>
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg nel-navbar">
+        <div class="container">
+            <a class="navbar-brand nel-brand" href="/index.html">
+                <img src="/images/logo.svg" alt="New Era Logistics Logo">
+                <span>
+                    NEW ERA
+                    <span class="nel-brand-sub">Logistics</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbar"
+                    aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="publicNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link active" href="/index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#why-us">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/tracking.html">Track Shipment</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-nel-navy btn-sm px-3 py-2" href="/login.html">
+                            <i data-lucide="shield-check" style="width:15px;height:15px;"></i>
+                            Admin Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="nel-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="nel-eyebrow">
+                        <i data-lucide="package-check" style="width:14px;height:14px;"></i>
+                        Trusted Freight &amp; Cargo Dispatch
+                    </div>
+                    <h1>Track every shipment with clarity and confidence.</h1>
+                    <p class="nel-hero-lead">
+                        New Era Logistics delivers transparent cargo movement from booking to final handover.
+                        Enter your unique tracking ID below for instant shipment status and complete milestone history — no account required.
+                    </p>
+
+                    <div class="nel-track-card">
+                        <form id="homeTrackForm" novalidate>
+                            <label for="homeTrackingIdInput">Quick Shipment Tracking</label>
+                            <div class="d-flex flex-column flex-sm-row gap-2">
+                                <input
+                                    type="text"
+                                    id="homeTrackingIdInput"
+                                    name="trackingId"
+                                    class="form-control nel-track-input flex-grow-1"
+                                    placeholder="Enter Tracking ID (e.g., NEL-20261221-AB3C9K)"
+                                    autocomplete="off"
+                                    maxlength="40"
+                                >
+                                <button type="submit" id="homeTrackBtn" class="btn btn-nel-primary text-nowrap">
+                                    <i data-lucide="search" style="width:16px;height:16px;"></i>
+                                    Track Shipment
+                                </button>
+                            </div>
+                            <div id="homeTrackError" class="text-danger small fw-medium mt-2 d-none" role="alert"></div>
+                            <div class="text-muted small mt-2">
+                                Provided on your booking confirmation slip. No registration or login needed.
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="nel-hero-metrics">
+                        <div class="nel-hero-metric">
+                            <strong>No Sign-Up</strong>
+                            <span>Instant public lookup</span>
+                        </div>
+                        <div class="nel-hero-metric">
+                            <strong>Full Timeline</strong>
+                            <span>Every status milestone logged</span>
+                        </div>
+                        <div class="nel-hero-metric">
+                            <strong>Direct Control</strong>
+                            <span>Verified hub updates</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 nel-hero-visual">
+                    <img src="/images/hero-logistics.svg" alt="New Era Logistics route tracking preview">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="nel-section nel-section-alt">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="nel-section-tag">About New Era Logistics</span>
+                    <h2 class="nel-section-title">Focused freight coordination built for accountability.</h2>
+                    <p class="text-secondary mb-3">
+                        New Era Logistics specializes in reliable commercial and personal cargo handling.
+                        From initial consignment booking to verified destination handover, every shipment
+                        is assigned a unique tracking reference so customers always know where their goods stand.
+                    </p>
+                    <p class="text-secondary mb-4">
+                        Our operations desk records each transit milestone, hub arrival, delay notice, and delivery
+                        update directly in a chronological audit trail — keeping information accurate, simple, and easy to verify.
+                    </p>
+                    <a href="/tracking.html" class="btn btn-nel-outline">
+                        <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                        Open Tracking Portal
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="nel-card">
+                                <div class="nel-step-num">Step 01</div>
+                                <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Shipment Booking</h3>
+                                <p class="small text-secondary mb-0">Cargo details, route, and weight are recorded with an instant unique tracking ID.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="nel-card">
+                                <div class="nel-step-num">Step 02</div>
+                                <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Pickup &amp; Dispatch</h3>
+                                <p class="small text-secondary mb-0">Consignments are picked up and moved securely through our logistics network.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="nel-card">
+                                <div class="nel-step-num">Step 03</div>
+                                <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Milestone Updates</h3>
+                                <p class="small text-secondary mb-0">Every hub arrival, delay, or route update is appended with date, time, and notes.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="nel-card">
+                                <div class="nel-step-num">Step 04</div>
+                                <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Verified Handover</h3>
+                                <p class="small text-secondary mb-0">Final delivery is confirmed and archived permanently in the tracking history.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="nel-section">
+        <div class="container">
+            <div class="mb-5">
+                <span class="nel-section-tag">Our Services</span>
+                <h2 class="nel-section-title">Streamlined cargo solutions</h2>
+                <p class="nel-section-sub">
+                    Practical logistics services designed around dependable dispatch, clear documentation, and straightforward customer visibility.
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="nel-card nel-card-hover">
+                        <div class="nel-icon-box">
+                            <i data-lucide="truck" style="width:22px;height:22px;"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2" style="color:var(--nel-navy);">Regional &amp; Intercity Freight</h3>
+                        <p class="text-secondary small mb-0">
+                            Dependable ground cargo dispatch connecting manufacturing hubs, warehouses, and retail destinations.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="nel-card nel-card-hover">
+                        <div class="nel-icon-box nel-icon-box-orange">
+                            <i data-lucide="boxes" style="width:22px;height:22px;"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2" style="color:var(--nel-navy);">Commercial &amp; Material Consignments</h3>
+                        <p class="text-secondary small mb-0">
+                            Careful booking and weight-verified handling for industrial materials, parcels, and business inventory.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="nel-card nel-card-hover">
+                        <div class="nel-icon-box">
+                            <i data-lucide="map-pin" style="width:22px;height:22px;"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2" style="color:var(--nel-navy);">Transparent Milestone Tracking</h3>
+                        <p class="text-secondary small mb-0">
+                            Public tracking portal where recipients check location, status, and full update notes anytime.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="nel-section nel-section-alt">
+        <div class="container">
+            <div class="mb-5">
+                <span class="nel-section-tag">Why Choose Us</span>
+                <h2 class="nel-section-title">Built for clarity, not complexity</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="nel-card">
+                        <div class="nel-icon-box nel-icon-box-orange">
+                            <i data-lucide="clock" style="width:20px;height:20px;"></i>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Zero Account Friction</h3>
+                        <p class="small text-secondary mb-0">Customers never need to register or remember passwords to check cargo status.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="nel-card">
+                        <div class="nel-icon-box">
+                            <i data-lucide="file-check-2" style="width:20px;height:20px;"></i>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Complete Audit History</h3>
+                        <p class="small text-secondary mb-0">Previous tracking updates are never overwritten — every step stays preserved.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="nel-card">
+                        <div class="nel-icon-box nel-icon-box-orange">
+                            <i data-lucide="lock" style="width:20px;height:20px;"></i>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Protected Operations</h3>
+                        <p class="small text-secondary mb-0">Administrative controls are securely authenticated with protected session access.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="nel-card">
+                        <div class="nel-icon-box">
+                            <i data-lucide="headphones" style="width:20px;height:20px;"></i>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2" style="color:var(--nel-navy);">Responsive Dispatch Desk</h3>
+                        <p class="small text-secondary mb-0">Clear exception handling for delays, failed attempts, or cancellations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="nel-section">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5">
+                    <span class="nel-section-tag">Contact Dispatch</span>
+                    <h2 class="nel-section-title">Need assistance with a consignment?</h2>
+                    <p class="text-secondary mb-4">
+                        Have your tracking ID ready when reaching out to our operations desk for quicker assistance.
+                    </p>
+                    <a href="/tracking.html" class="btn btn-nel-primary">
+                        <i data-lucide="search" style="width:16px;height:16px;"></i>
+                        Track a Shipment
+                    </a>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3 h-100">
+                        <div class="col-md-4">
+                            <div class="nel-card">
+                                <div class="nel-icon-box">
+                                    <i data-lucide="phone" style="width:19px;height:19px;"></i>
+                                </div>
+                                <div class="detail-label">Phone</div>
+                                <div class="fw-semibold small">+91 98000 00000</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="nel-card">
+                                <div class="nel-icon-box nel-icon-box-orange">
+                                    <i data-lucide="mail" style="width:19px;height:19px;"></i>
+                                </div>
+                                <div class="detail-label">Email</div>
+                                <div class="fw-semibold small text-break">support@neweralogistics.com</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="nel-card">
+                                <div class="nel-icon-box">
+                                    <i data-lucide="building-2" style="width:19px;height:19px;"></i>
+                                </div>
+                                <div class="detail-label">Office Hours</div>
+                                <div class="fw-semibold small">Mon–Sat, 9 AM – 7 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="nel-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="/images/logo.svg" alt="New Era Logistics" style="width:34px;height:34px;">
+                        <span class="fw-bold text-white fs-5">New Era Logistics</span>
+                    </div>
+                    <p class="small text-secondary mb-0" style="max-width:340px;">
+                        Reliable cargo booking, dispatch management, and transparent shipment tracking built for businesses and individuals.
+                    </p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6>Navigation</h6>
+                    <a href="/index.html">Home</a>
+                    <a href="/tracking.html">Track Shipment</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <h6>Operations</h6>
+                    <a href="/login.html">Administrator Login</a>
+                    <a href="/swagger-ui.html">API Documentation</a>
+                </div>
+            </div>
+            <div class="nel-footer-bottom d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; <span id="footerYear">2026</span> New Era Logistics. All rights reserved.</span>
+                <span>Shipment Management &amp; Tracking Portal</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Details — New Era Logistics</title>
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/admin.css" rel="stylesheet">
+    <link href="/css/responsive.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <a href="/dashboard.html" class="admin-sidebar-brand text-decoration-none">
+                <img src="/images/logo.svg" alt="New Era Logistics" style="width:34px;height:34px;">
+                <div>
+                    <div class="fw-bold" style="line-height:1.1;letter-spacing:0.03em;">NEW ERA</div>
+                    <div style="font-size:0.68rem;color:#FDBA74;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">Logistics Admin</div>
+                </div>
+            </a>
+            <nav class="admin-sidebar-nav">
+                <div class="admin-nav-section">Operations</div>
+                <a href="/dashboard.html" class="admin-nav-link">
+                    <i data-lucide="layout-dashboard" style="width:18px;height:18px;"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/shipments.html" class="admin-nav-link active">
+                    <i data-lucide="package" style="width:18px;height:18px;"></i>
+                    <span>Shipments</span>
+                </a>
+                <a href="/create-shipment.html" class="admin-nav-link">
+                    <i data-lucide="plus-circle" style="width:18px;height:18px;"></i>
+                    <span>Create Shipment</span>
+                </a>
+                <a href="/update-tracking.html" class="admin-nav-link">
+                    <i data-lucide="navigation" style="width:18px;height:18px;"></i>
+                    <span>Update Tracking</span>
+                </a>
+                <div class="admin-nav-section mt-3">Public &amp; Docs</div>
+                <a href="/tracking.html" class="admin-nav-link">
+                    <i data-lucide="search" style="width:18px;height:18px;"></i>
+                    <span>Public Tracking</span>
+                </a>
+                <a href="/swagger-ui.html" class="admin-nav-link" target="_blank" rel="noopener">
+                    <i data-lucide="file-code-2" style="width:18px;height:18px;"></i>
+                    <span>API Docs (Swagger)</span>
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <button type="button" data-logout-btn class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle menu">
+                        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+                    </button>
+                    <h1 class="admin-topbar-title">Shipment Details</h1>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="/shipments.html" class="btn btn-sm btn-nel-outline">All Shipments</a>
+                    <div class="admin-user-pill">
+                        <span class="admin-user-avatar" data-admin-initial>A</span>
+                        <span class="admin-username-text" data-admin-username>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div id="detailsLoadingState" class="admin-panel p-5 text-center text-muted">
+                    <span class="nel-spinner me-2"></span>Loading shipment details...
+                </div>
+                <div id="detailsErrorAlert" class="alert alert-danger d-none" role="alert"></div>
+
+                <div id="detailsContent" class="d-none">
+                    <!-- Summary Header -->
+                    <div class="admin-panel mb-4">
+                        <div class="admin-panel-body">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                                <div>
+                                    <div class="detail-label mb-1">Tracking ID</div>
+                                    <div class="d-flex align-items-center flex-wrap gap-2">
+                                        <h2 id="detailTrackingId" class="h4 fw-bold nel-tracking-id mb-0">—</h2>
+                                        <button type="button" id="detailCopyTrackingBtn" class="btn btn-sm btn-nel-outline">
+                                            <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy
+                                        </button>
+                                        <span id="detailStatusBadge"></span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a id="detailUpdateTrackingBtn" href="#" class="btn btn-sm btn-nel-primary">
+                                        <i data-lucide="navigation" style="width:14px;height:14px;"></i> Update Tracking
+                                    </a>
+                                    <a id="detailEditBtn" href="#" class="btn btn-sm btn-nel-navy">
+                                        <i data-lucide="pencil" style="width:14px;height:14px;"></i> Edit
+                                    </a>
+                                    <a id="detailPublicTrackLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-nel-outline">
+                                        <i data-lucide="external-link" style="width:14px;height:14px;"></i> Customer View
+                                    </a>
+                                    <button type="button" id="detailCancelBtn" class="btn btn-sm btn-outline-danger">
+                                        <i data-lucide="x-circle" style="width:14px;height:14px;"></i> Cancel
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="detailDelayedNotice" class="alert alert-warning small mt-3 mb-0 d-none"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="admin-panel h-100">
+                                <div class="admin-panel-header">
+                                    <h3 class="admin-panel-title">Shipment &amp; Customer Information</h3>
+                                </div>
+                                <div class="admin-panel-body">
+                                    <div class="detail-kv">
+                                        <div>
+                                            <div class="detail-label">Customer Name</div>
+                                            <div class="detail-value" id="detailCustomerName">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Phone Number</div>
+                                            <div class="detail-value" id="detailPhone">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Source</div>
+                                            <div class="detail-value" id="detailSource">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Destination</div>
+                                            <div class="detail-value" id="detailDestination">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Material</div>
+                                            <div class="detail-value" id="detailMaterial">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Weight</div>
+                                            <div class="detail-value" id="detailWeight">—</div>
+                                        </div>
+                                        <div class="col-span-2" style="grid-column: 1 / -1;">
+                                            <div class="detail-label">Current Location</div>
+                                            <div class="detail-value" id="detailCurrentLocation">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Booking Date</div>
+                                            <div class="detail-value small" id="detailCreatedAt">—</div>
+                                        </div>
+                                        <div>
+                                            <div class="detail-label">Last Updated</div>
+                                            <div class="detail-value small" id="detailUpdatedAt">—</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7">
+                            <div class="admin-panel h-100">
+                                <div class="admin-panel-header">
+                                    <h3 class="admin-panel-title">Complete Tracking History</h3>
+                                    <span id="detailHistoryCount" class="badge bg-light text-dark border">0 Updates</span>
+                                </div>
+                                <div class="admin-panel-body" id="detailHistoryTimeline"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Cancel Shipment Modal -->
+    <div class="modal fade" id="cancelShipmentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="cancelShipmentForm">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5 fw-bold" style="color:var(--nel-navy);">Cancel Shipment</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="small text-secondary mb-3">
+                            Cancel shipment <strong id="cancelModalTrackingId" class="nel-tracking-id"></strong>?
+                            This action will be permanently recorded in tracking history.
+                        </p>
+                        <div class="mb-3">
+                            <label class="form-label">Location (Optional)</label>
+                            <input type="text" name="location" class="form-control" maxlength="200">
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label">Cancellation Reason (Optional)</label>
+                            <textarea name="reason" class="form-control" rows="3" maxlength="500"
+                                      placeholder="Reason for cancellation..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-nel-outline" data-bs-dismiss="modal">Keep Shipment</button>
+                        <button type="submit" id="confirmCancelBtn" class="btn btn-danger">Confirm Cancellation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/shipment-details.js"></script>
+</body>
+</html>
